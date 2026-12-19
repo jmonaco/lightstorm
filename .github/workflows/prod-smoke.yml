@@ -1,0 +1,23 @@
+# Production smoke tests for https://lightstorm.app/
+# No secrets; curls the live site from ubuntu-latest.
+# Logic lives in scripts/prod-smoke.sh — update checks there and run locally:
+#   bash scripts/prod-smoke.sh
+name: Production smoke
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily at 12:00 UTC
+    - cron: "0 12 * * *"
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Run production smoke script
+        run: bash scripts/prod-smoke.sh
