@@ -1,3 +1,5 @@
+# Lightstorm fork: npm-publish is disabled so this repo cannot release the
+# upstream `cyberchef` package. GitHub Pages is not used (see master.yml).
 name: "Releases"
 
 on:
@@ -101,6 +103,9 @@ jobs:
           body: "See the [CHANGELOG](https://github.com/gchq/CyberChef/blob/master/CHANGELOG.md) and [commit messages](https://github.com/gchq/CyberChef/commits/master) for details."
 
   npm-publish:
+    # Lightstorm is an unofficial fork. Do not publish the upstream `cyberchef`
+    # npm package from this repository.
+    if: false
     permissions:
       id-token: write
       contents: read

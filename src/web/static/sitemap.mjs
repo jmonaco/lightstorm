@@ -1,15 +1,19 @@
 import { SitemapStream, streamToPromise } from "sitemap";
 import OperationConfig from "../../core/config/OperationConfig.json" with { type: "json" };
+import lightstormBrand from "../config/lightstormBrand.json" with { type: "json" };
 
 /**
- * Generates an XML sitemap for all CyberChef operations and a number of recipes.
+ * Generates an XML sitemap for all operations and a number of recipes.
  *
  * @author n1474335 [n1474335@gmail.com]
  * @copyright Crown Copyright 2018
  * @license Apache-2.0
+ *
+ * This file has been modified from the original GCHQ CyberChef source
+ * for the Lightstorm fork (https://github.com/jmonaco/lightstorm).
  */
 
-const baseUrl = "https://gchq.github.io/CyberChef/";
+const baseUrl = lightstormBrand.LIGHTSTORM_CANONICAL_URL;
 
 const smStream = new SitemapStream({});
 

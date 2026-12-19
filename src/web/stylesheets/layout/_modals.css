@@ -4,6 +4,9 @@
  * @author n1474335 [n1474335@gmail.com]
  * @copyright Crown Copyright 2017
  * @license Apache-2.0
+ *
+ * This file has been modified from the original GCHQ CyberChef source
+ * for the Lightstorm fork (https://github.com/jmonaco/lightstorm).
  */
 
 .modal-content {
@@ -26,6 +29,13 @@
 
 #edit-favourites-list .operation:last-child {
     border-bottom: none;
+}
+
+.about-wordmark {
+    font-size: 1.75rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    margin: 0 0 0.5rem;
 }
 
 .about-img-left {

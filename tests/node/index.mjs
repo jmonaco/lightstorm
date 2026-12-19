@@ -8,6 +8,9 @@
  * @author n1474335 [n1474335@gmail.com]
  * @copyright Crown Copyright 2018
  * @license Apache-2.0
+ *
+ * This file has been modified from the original GCHQ CyberChef source
+ * for the Lightstorm fork (https://github.com/jmonaco/lightstorm).
  */
 
 import {
@@ -29,6 +32,7 @@ import "./tests/ToHTMLEntity.mjs";
 import "./tests/lib/BigIntUtils.mjs";
 import "./tests/lib/ChartsProtocolPrototypePollution.mjs";
 import "./tests/ParseQRCode.mjs";
+import "./tests/LightstormBrand.mjs";
 
 const testStatus = {
     allTestsPassing: true,

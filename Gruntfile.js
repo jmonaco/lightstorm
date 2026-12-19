@@ -17,6 +17,9 @@ const nodeFlags = "--no-warnings --no-deprecation";
  * @author n1474335 [n1474335@gmail.com]
  * @copyright Crown Copyright 2017
  * @license Apache-2.0
+ *
+ * This file has been modified from the original GCHQ CyberChef source
+ * for the Lightstorm fork (https://github.com/jmonaco/lightstorm).
  */
 
 module.exports = function (grunt) {
@@ -32,7 +35,8 @@ module.exports = function (grunt) {
         "Creates a production-ready build. Use the --msg flag to add a compile message.",
         [
             "eslint", "clean:prod", "clean:config", "exec:generateConfig", "findModules", "webpack:web",
-            "copy:standalone", "zip:standalone", "clean:standalone", "calcDownloadHash", "chmod"
+            "copy:standalone", "zip:standalone", "clean:standalone", "calcDownloadHash",
+            "copy:lightstormOverlay", "exec:sitemap", "chmod"
         ]);
 
     grunt.registerTask("node",
@@ -112,8 +116,9 @@ module.exports = function (grunt) {
     const compileYear = grunt.template.today("UTC:yyyy"),
         compileTime = grunt.template.today("UTC:dd/mm/yyyy HH:MM:ss") + " UTC",
         pkg = grunt.file.readJSON("package.json"),
+        lightstormBrand = grunt.file.readJSON("src/web/config/lightstormBrand.json"),
         version = process.env.GITHUB_SHA || `v${pkg.version}`,
-        downloadZipFilename = `CyberChef_${version}.zip`,
+        downloadZipFilename = `Lightstorm_${version}.zip`,
         webpackConfig = require("./webpack.config.js"),
         BUILD_CONSTANTS = {
             COMPILE_YEAR: JSON.stringify(compileYear),
@@ -157,6 +162,7 @@ module.exports = function (grunt) {
                         version: version,
                         latestReleaseVersion: pkg.version,
                         downloadZipFilename: downloadZipFilename,
+                        brand: lightstormBrand,
                         minify: {
                             removeComments: true,
                             collapseWhitespace: true,
@@ -217,7 +223,7 @@ module.exports = function (grunt) {
             node: ["build/node/*"],
             config: ["src/core/config/OperationConfig.json", "src/core/config/modules/*", "src/code/operations/index.mjs"],
             nodeConfig: ["src/node/index.mjs", "src/node/config/OperationConfig.json"],
-            standalone: ["build/prod/CyberChef*.html"]
+            standalone: ["build/prod/Lightstorm*.html"]
         },
         eslint: {
             configs: ["*.{js,mjs}"],
@@ -261,6 +267,7 @@ module.exports = function (grunt) {
                         compileYear: compileYear,
                         compileTime: compileTime,
                         version: pkg.version,
+                        brand: lightstormBrand,
                     })
                 ]
             }
@@ -285,30 +292,13 @@ module.exports = function (grunt) {
             }
         },
         copy: {
-            ghPages: {
-                options: {
-                    process: function (content, srcpath) {
-                        if (srcpath.indexOf("index.html") >= 0) {
-                            // Add Google Analytics code to index.html
-                            content = content.replace("</body></html>",
-                                grunt.file.read("src/web/static/ga.html") + "</body></html>");
-
-                            // Add Structured Data for SEO
-                            content = content.replace("</head>",
-                                "<script type='application/ld+json'>" +
-                                JSON.stringify(JSON.parse(grunt.file.read("src/web/static/structuredData.json"))) +
-                                "</script></head>");
-                            return grunt.template.process(content, srcpath);
-                        } else {
-                            return content;
-                        }
-                    },
-                    noProcess: ["**", "!**/*.html"]
-                },
+            lightstormOverlay: {
                 files: [
                     {
-                        src: ["build/prod/index.html"],
-                        dest: "build/prod/index.html"
+                        expand: true,
+                        cwd: "lightstorm-overlay/",
+                        src: ["**/*", "!README.md"],
+                        dest: "build/prod/"
                     }
                 ]
             },
@@ -317,7 +307,7 @@ module.exports = function (grunt) {
                     process: function (content, srcpath) {
                         if (srcpath.indexOf("index.html") >= 0) {
                             // Replace download link with version number
-                            content = content.replace(/<a [^>]+>Download CyberChef.+?<\/a>/,
+                            content = content.replace(/<a [^>]+>Download Lightstorm.+?<\/a>/,
                                 `<span>Version ${pkg.version}</span>`);
 
                             return grunt.template.process(content, srcpath);
@@ -330,7 +320,7 @@ module.exports = function (grunt) {
                 files: [
                     {
                         src: ["build/prod/index.html"],
-                        dest: `build/prod/CyberChef_v${pkg.version}.html`
+                        dest: `build/prod/Lightstorm_v${pkg.version}.html`
                     }
                 ]
             }

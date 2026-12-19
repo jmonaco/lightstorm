@@ -4,20 +4,18 @@
         "@graph": [
             {
                 "@type": "Organization",
-                "url": "https://gchq.github.io/CyberChef/",
-                "logo": "https://gchq.github.io/CyberChef/images/cyberchef-128x128.png",
+                "url": "https://lightstorm.app/",
                 "sameAs": [
-                    "https://github.com/gchq/CyberChef",
-                    "https://www.npmjs.com/package/cyberchef"
+                    "https://github.com/jmonaco/lightstorm"
                 ]
             },
             {
                 "@type": "WebSite",
-                "url": "https://gchq.github.io/CyberChef/",
-                "name": "CyberChef",
+                "url": "https://lightstorm.app/",
+                "name": "Lightstorm",
                 "potentialAction": {
                     "@type": "SearchAction",
-                    "target": "https://gchq.github.io/CyberChef/?op={operation_search_term}",
+                    "target": "https://lightstorm.app/?op={operation_search_term}",
                     "query-input": "required name=operation_search_term"
                 }
             }
