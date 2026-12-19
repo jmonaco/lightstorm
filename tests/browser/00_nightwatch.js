@@ -36,6 +36,18 @@ module.exports = {
         browser.expect.element("#output-text").to.be.visible;
     },
 
+    "Spurious window postMessage does not throw": browser => {
+        // iOS Safari (and some extensions) can dispatch message events whose data is not
+        // an object; InputWaiter.handlePostMessage must ignore them without throwing.
+        utils.recordPageErrors(browser);
+        browser.execute(function() {
+            window.postMessage(null, "*");
+            window.postMessage("extension-ping", "*");
+            window.dispatchEvent(new MessageEvent("message", {data: null}));
+        });
+        utils.expectNoPageErrors(browser);
+    },
+
     "Operations loaded": browser => {
         browser.useXpath();
         // Check that an operation in every category has been populated
