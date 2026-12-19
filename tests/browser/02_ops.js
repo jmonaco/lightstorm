@@ -547,8 +547,8 @@ function testOpFile(browser, opName, filename, cssSelector, output, args=[], wai
         // HTML output (e.g. Play Media audio). Async present() + CodeMirror htmlWidget
         // can finish after #output-loader hides; mirror testOpImage's explicit wait.
         const htmlSelector = "#output-html " + cssSelector;
-        const htmlWait = Math.max(waitWindow, 10000);
-        browser.waitForElementPresent(htmlSelector, htmlWait);
+        const htmlWait = Math.max(waitWindow, 20000);
+        browser.waitForElementVisible(htmlSelector, htmlWait);
 
         if (typeof output === "string") {
             browser.expect.element(htmlSelector).text.that.equals(output);
