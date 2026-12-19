@@ -204,6 +204,7 @@ function handler(event) {
             "about.html",
             "contact.html",
             "terms.html",
+            "googlee051f0999951d09e.html",
             ".well-known/*",
         ];
 
