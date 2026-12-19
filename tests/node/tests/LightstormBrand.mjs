@@ -56,6 +56,7 @@ TestRegister.addApiTests([
             "about.html",
             "contact.html",
             "terms.html",
+            "googlee051f0999951d09e.html",
         ]) {
             assert.ok(
                 fs.existsSync(path.join(overlayDir, name)),
@@ -70,5 +71,18 @@ TestRegister.addApiTests([
         assert.doesNotMatch(privacy, /mortgage/i);
         const ads = fs.readFileSync(path.join(overlayDir, "ads.txt"), "utf8");
         assert.match(ads, /google\.com,/);
+        const gsc = fs.readFileSync(
+            path.join(overlayDir, "googlee051f0999951d09e.html"),
+            "utf8",
+        );
+        assert.equal(
+            gsc.trim(),
+            "google-site-verification: googlee051f0999951d09e.html",
+        );
+        const stack = fs.readFileSync(
+            path.join(repoRoot, "infra/lib/static-site-stack.ts"),
+            "utf8",
+        );
+        assert.match(stack, /"googlee051f0999951d09e\.html"/);
     }),
 ]);

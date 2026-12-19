@@ -66,7 +66,7 @@ CyberChef/Lightstorm workbench is a **hash SPA** at `/` (`#recipe=…&input=…`
 - `/robots.txt`
 - `/sitemap.xml`
 - `/privacy.html`, `/about.html`, `/contact.html`, `/terms.html`
-- Google Search Console HTML verification files (drop into the overlay when issued)
+- `/googlee051f0999951d09e.html` (Google Search Console HTML verification)
 - `/.well-known/*`
 
 The CDK stack does **not** map CloudFront 403/404 → `index.html`. Hash routing does not need that rewrite; that pattern is what swallowed `ads.txt` on ad-rev.
