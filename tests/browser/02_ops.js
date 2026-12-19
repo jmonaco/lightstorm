@@ -543,11 +543,17 @@ function testOpFile(browser, opName, filename, cssSelector, output, args=[], wai
     if (!cssSelector) {
         // Text output
         utils.expectOutput(browser, output, true, waitWindow);
-    } else if (typeof output === "string") {
-        // HTML output - string match
-        browser.expect.element("#output-html " + cssSelector).text.that.equals(output);
-    } else if (output instanceof RegExp) {
-        // HTML output - RegEx match
-        browser.expect.element("#output-html " + cssSelector).text.that.matches(output);
+    } else {
+        // HTML output (e.g. Play Media audio). Async present() + CodeMirror htmlWidget
+        // can finish after #output-loader hides; mirror testOpImage's explicit wait.
+        const htmlSelector = "#output-html " + cssSelector;
+        const htmlWait = Math.max(waitWindow, 10000);
+        browser.waitForElementPresent(htmlSelector, htmlWait);
+
+        if (typeof output === "string") {
+            browser.expect.element(htmlSelector).text.that.equals(output);
+        } else if (output instanceof RegExp) {
+            browser.expect.element(htmlSelector).text.that.matches(output);
+        }
     }
 }
