@@ -2,6 +2,9 @@
  * @author n1474335 [n1474335@gmail.com]
  * @copyright Crown Copyright 2016
  * @license Apache-2.0
+ *
+ * This file has been modified from the original GCHQ CyberChef source
+ * for the Lightstorm fork (https://github.com/jmonaco/lightstorm).
  */
 
 import Utils from "../../core/Utils.mjs";
@@ -413,7 +416,7 @@ class ControlsWaiter {
         }
 
         const reportBugInfo = document.getElementById("report-bug-info");
-        const saveLink = this.generateStateUrl(true, true, null, null, "https://gchq.github.io/CyberChef/");
+        const saveLink = this.generateStateUrl(true, true, null, null);
 
         if (reportBugInfo) {
             reportBugInfo.innerHTML = `* Version: ${PKG_VERSION}

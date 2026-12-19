@@ -12,11 +12,17 @@ const zlib = require("zlib");
  * @author n1474335 [n1474335@gmail.com]
  * @copyright Crown Copyright 2017
  * @license Apache-2.0
+ *
+ * This file has been modified from the original GCHQ CyberChef source
+ * for the Lightstorm fork (https://github.com/jmonaco/lightstorm).
  */
 
 const d = new Date();
 const banner = `/**
- * CyberChef - The Cyber Swiss Army Knife
+ * Lightstorm — unofficial fork of CyberChef - The Cyber Swiss Army Knife
+ *
+ * This file has been modified from the original GCHQ CyberChef source
+ * for the Lightstorm fork (https://github.com/jmonaco/lightstorm).
  *
  * @copyright Crown Copyright 2016-${d.getUTCFullYear()}
  * @license Apache-2.0

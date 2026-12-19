@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Privacy — Lightstorm</title>
+    <meta name="description" content="Lightstorm privacy: client-side processing, no bake logging, and network-egress operations.">
+    <link rel="canonical" href="https://lightstorm.app/privacy.html">
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.5; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; color: #1a1a1a; }
+        h1, h2 { font-weight: 600; }
+        a { color: #0b57d0; }
+    </style>
+</head>
+<body>
+    <h1>Privacy</h1>
+    <p>Lightstorm is a developer data utility hosted at <a href="https://lightstorm.app/">https://lightstorm.app/</a>. The workbench runs in your browser.</p>
+
+    <h2>What we do not log</h2>
+    <p>Lightstorm does not operate a server that reads your bake input, recipes, or output. Recipe and input in share links use the URL <strong>fragment</strong> (<code>#recipe=…&amp;input=…</code>), which browsers do not send to the server in typical HTTP request logs.</p>
+    <p>Do not convert recipes to query strings without reviewing logging impact.</p>
+
+    <h2>Hosting</h2>
+    <p>The static site is served from Amazon S3 via CloudFront. Standard HTTP request metadata (IP address, user agent, URL path, referrer) may appear in AWS access logs for the objects that are fetched. Hash fragments are not included in those requests.</p>
+
+    <h2>Operations that leave your browser</h2>
+    <p>Almost all operations run locally. Three upstream operations make outbound requests from your browser when you use them:</p>
+    <ol>
+        <li><strong>HTTP Request</strong> — calls the URL you enter.</li>
+        <li><strong>DNS over HTTPS</strong> — resolves DNS using Google or Cloudflare, as configured in the operation.</li>
+        <li><strong>Show on map</strong> — downloads map tiles from a third-party tile host.</li>
+    </ol>
+    <p>You can confirm network requests in your browser’s developer tools (Network tab).</p>
+
+    <h2>Ads and analytics</h2>
+    <p>Lightstorm does not currently ship analytics. If advertising is added later, cookies and a third-party ad network will be disclosed here. Until then, <a href="/ads.txt">ads.txt</a> exists as a static file so it cannot be confused with the workbench HTML.</p>
+
+    <h2>Local storage</h2>
+    <p>Options, saved recipes, and similar settings may be stored in your browser’s local storage on this origin. Clearing site data removes them.</p>
+
+    <h2>Upstream</h2>
+    <p>Lightstorm is an unofficial fork of <a href="https://gchq.github.io/CyberChef/">GCHQ CyberChef</a> (Apache-2.0, Crown Copyright). It is not affiliated with GCHQ.</p>
+
+    <p><a href="/">Workbench</a> · <a href="/about.html">About</a> · <a href="/contact.html">Contact</a> · <a href="/terms.html">Terms</a></p>
+</body>
+</html>

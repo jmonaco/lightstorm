@@ -1,4 +1,6 @@
-name: "Master Build, Test & Deploy"
+# Lightstorm: build and test only. Upstream GitHub Pages deploy is disabled.
+# Production hosting is S3 + CloudFront via infra/ (owner cdk deploy).
+name: "Master Build & Test"
 
 on:
   workflow_dispatch:
@@ -12,8 +14,7 @@ permissions:
 jobs:
   main:
     permissions:
-      contents: write
-      pages: write
+      contents: read
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -47,9 +48,6 @@ jobs:
         if: success()
         run: npx grunt prod --msg=""
 
-      - name: Generate sitemap
-        run: npx grunt exec:sitemap
-
       - name: Setup Chrome
         id: setup-chrome
         if: success()
@@ -60,16 +58,3 @@ jobs:
         run: |
           sudo apt-get install xvfb
           xvfb-run --server-args="-screen 0 1200x800x24" npx grunt testui
-
-      - name: Prepare for GitHub Pages
-        if: success() && matrix.node-version == 24
-        run: npx grunt copy:ghPages
-
-      - name: Deploy to GitHub Pages
-        if: success() && github.ref == 'refs/heads/master' && matrix.node-version == 24
-        uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
-        with:
-          target_branch: gh-pages
-          build_dir: ./build/prod
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

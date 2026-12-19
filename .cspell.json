@@ -1,7 +1,11 @@
 {
     "version": "0.2",
     "language": "en,en-gb",
-    "words": [],
+    "words": [
+        "Lightstorm",
+        "lightstorm",
+        "jmonaco"
+    ],
     "dictionaries": [
       "npm",
       "softwareTerms",

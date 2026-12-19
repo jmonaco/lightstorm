@@ -1,0 +1,16 @@
+{
+    "LIGHTSTORM_PRODUCT_NAME": "Lightstorm",
+    "LIGHTSTORM_OG_SITE_NAME": "Lightstorm",
+    "LIGHTSTORM_TAGLINE": "Developer data utility for encoding, compression, crypto, and forensics helpers",
+    "LIGHTSTORM_CANONICAL_URL": "https://lightstorm.app/",
+    "LIGHTSTORM_WWW_HOST": "www.lightstorm.app",
+    "LIGHTSTORM_REPO_URL": "https://github.com/jmonaco/lightstorm",
+    "LIGHTSTORM_ISSUES_URL": "https://github.com/jmonaco/lightstorm/issues/new",
+    "LIGHTSTORM_UPSTREAM_NAME": "GCHQ CyberChef",
+    "LIGHTSTORM_UPSTREAM_URL": "https://gchq.github.io/CyberChef/",
+    "LIGHTSTORM_UPSTREAM_REPO": "https://github.com/gchq/CyberChef",
+    "LIGHTSTORM_UPSTREAM_PIN_TAG": "v11.7.0",
+    "LIGHTSTORM_UPSTREAM_PIN_COMMIT": "2380912b8dc8bff57db7bee5826f03ce1ea9cbba",
+    "LIGHTSTORM_LICENSE": "Apache-2.0",
+    "LIGHTSTORM_FOOTER_NOTICE": "Unofficial fork. Based on GCHQ CyberChef (Apache-2.0, Crown Copyright). Not affiliated with GCHQ."
+}

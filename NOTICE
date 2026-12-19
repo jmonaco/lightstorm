@@ -1,0 +1,29 @@
+Lightstorm
+Copyright 2026 Jacob Monaco
+
+This product is an unofficial fork of CyberChef.
+
+CyberChef
+Copyright 2016-2026 Crown Copyright
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Upstream project: https://github.com/gchq/CyberChef
+Official build: https://gchq.github.io/CyberChef/
+Pinned baseline: tag v11.7.0, commit 2380912b8dc8bff57db7bee5826f03ce1ea9cbba
+
+Lightstorm is not affiliated with GCHQ or the CyberChef project.
+The Apache License does not grant permission to use the trade names,
+trademarks, service marks, or product names of the Licensor, except as
+required for reasonable and customary use in describing the origin of
+the Work (Apache License 2.0 §6).
