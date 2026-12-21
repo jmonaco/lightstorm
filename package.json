@@ -1,6 +1,6 @@
 {
   "name": "cyberchef",
-  "version": "11.7.0",
+  "version": "11.8.0",
   "description": "Lightstorm is an unofficial fork of GCHQ CyberChef: a developer data utility for encoding, compression, crypto, and forensics helpers.",
   "author": "GCHQ <CyberChef@gchq.gov.uk>",
   "homepage": "https://lightstorm.app/",
@@ -203,7 +203,7 @@
       "mocha": "^12.0.3"
     },
     "html-webpack-plugin": {
-      "css-select" : "^7.0.0"
+      "css-select": "^7.0.0"
     }
   },
   "allowScripts": {
