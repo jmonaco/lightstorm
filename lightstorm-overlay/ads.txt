@@ -2,4 +2,4 @@
 # AdSense site application is not part of M1. This line authorizes the same
 # publisher account used on other Jacob Monaco sites; replace or remove if
 # Google requires a different publisher for lightstorm.app.
-google.com, pub-6893560521705321, DIRECT, f08c47fec0942fa0
+google.com, pub-6893560521705321, DIRECT, f08e47fec0942fa0
