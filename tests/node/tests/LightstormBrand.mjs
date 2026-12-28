@@ -45,6 +45,8 @@ TestRegister.addApiTests([
         assert.match(index, /id="site-footer"/);
         assert.doesNotMatch(index, /<title>CyberChef<\/title>/);
         assert.doesNotMatch(index, /homeloanmonthly/i);
+        assert.doesNotMatch(index, /CyberChef has a contextual help feature/);
+        assert.doesNotMatch(index, /queries people have about CyberChef/);
     }),
 
     it("Lightstorm overlay ships real static files and egress privacy copy", () => {
